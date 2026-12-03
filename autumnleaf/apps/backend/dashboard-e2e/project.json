@@ -1,0 +1,23 @@
+{
+  "name": "dashboard-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": [
+    "dashboard"
+  ],
+  "targets": {
+    "e2e": {
+      "command": "jest --passWithNoTests",
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}"
+      ],
+      "dependsOn": [
+        "dashboard:build",
+        "dashboard:serve"
+      ],
+      "options": {
+        "cwd": "apps/backend/dashboard-e2e"
+      }
+    }
+  }
+}

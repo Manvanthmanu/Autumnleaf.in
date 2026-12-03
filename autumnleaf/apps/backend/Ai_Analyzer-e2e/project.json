@@ -1,0 +1,23 @@
+{
+  "name": "Ai_Analyzer-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": [
+    "Ai_Analyzer"
+  ],
+  "targets": {
+    "e2e": {
+      "command": "jest --passWithNoTests",
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}"
+      ],
+      "dependsOn": [
+        "Ai_Analyzer:build",
+        "Ai_Analyzer:serve"
+      ],
+      "options": {
+        "cwd": "apps/backend/Ai_Analyzer-e2e"
+      }
+    }
+  }
+}
